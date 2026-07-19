@@ -1,0 +1,226 @@
+{% extends "courses/base.html" %}
+
+{% block title %}
+Query Results
+{% endblock %}
+
+{% block content %}
+
+<h1>Django ORM Query Results</h1>
+
+<!-- Query 1 -->
+
+<div class="product">
+
+    <h2>1. Courses with Instructor (select_related)</h2>
+
+    <br>
+
+    <ul>
+
+        {% for course in courses %}
+
+        <li>
+            <strong>{{ course.title }}</strong>
+
+            <br>
+
+            Instructor :
+            {{ course.instructor.name }}
+
+            <br>
+
+            Expertise :
+            {{ course.instructor.expertise }}
+
+        </li>
+
+        <br>
+
+        {% empty %}
+
+        <li>No courses found.</li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+<!-- Query 2 -->
+
+<div class="product">
+
+    <h2>2. Students with Enrolled Courses (prefetch_related)</h2>
+
+    <br>
+
+    {% for student in students %}
+
+        <h3>{{ student.user.username }}</h3>
+
+        <ul>
+
+        {% for enrollment in student.enrollment_set.all %}
+
+            <li>{{ enrollment.course.title }}</li>
+
+        {% empty %}
+
+            <li>No enrolled courses.</li>
+
+        {% endfor %}
+
+        </ul>
+
+        <br>
+
+    {% empty %}
+
+        <p>No students found.</p>
+
+    {% endfor %}
+
+</div>
+
+<!-- Query 3 -->
+
+<div class="product">
+
+<h2>3. Average Rating & Total Enrollments</h2>
+
+<br>
+
+<table style="width:100%; border-collapse:collapse;">
+
+<tr style="background:#343a40;color:white;">
+
+<th style="padding:10px;border:1px solid #ddd;">Course</th>
+
+<th style="padding:10px;border:1px solid #ddd;">Average Rating</th>
+
+<th style="padding:10px;border:1px solid #ddd;">Enrollments</th>
+
+</tr>
+
+{% for course in course_stats %}
+
+<tr>
+
+<td style="padding:10px;border:1px solid #ddd;">
+{{ course.title }}
+</td>
+
+<td style="padding:10px;border:1px solid #ddd;">
+{{ course.average_rating|default:"N/A" }}
+</td>
+
+<td style="padding:10px;border:1px solid #ddd;">
+{{ course.total_enrollments }}
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="3" style="padding:10px;">
+No data available.
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<!-- Query 4 -->
+
+<div class="product">
+
+<h2>4. Top 5 Highest Rated Courses</h2>
+
+<br>
+
+<ol>
+
+{% for course in top_courses %}
+
+<li>
+
+{{ course.title }}
+
+<strong>
+
+({{ course.average_rating|default:"N/A" }})
+
+</strong>
+
+</li>
+
+{% empty %}
+
+<li>No courses found.</li>
+
+{% endfor %}
+
+</ol>
+
+</div>
+
+<!-- Query 5 -->
+
+<div class="product">
+
+<h2>5. Students Enrolled in More Than 3 Courses (Raw SQL)</h2>
+
+<br>
+
+<table style="width:100%; border-collapse:collapse;">
+
+<tr style="background:#343a40;color:white;">
+
+<th style="padding:10px;border:1px solid #ddd;">
+Student ID
+</th>
+
+<th style="padding:10px;border:1px solid #ddd;">
+Total Courses
+</th>
+
+</tr>
+
+{% for row in raw_sql_results %}
+
+<tr>
+
+<td style="padding:10px;border:1px solid #ddd;">
+{{ row.0 }}
+</td>
+
+<td style="padding:10px;border:1px solid #ddd;">
+{{ row.1 }}
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="2" style="padding:10px;border:1px solid #ddd;">
+No student is enrolled in more than 3 courses.
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

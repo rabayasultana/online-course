@@ -1,0 +1,47 @@
+{% extends "courses/base.html" %}
+
+{% block title %}
+My Enrollments
+{% endblock %}
+
+{% block content %}
+
+<h1>My Enrollments</h1>
+
+{% if enrollments %}
+
+    {% for enrollment in enrollments %}
+
+    <div class="product">
+        <h3>{{ enrollment.course.title }}</h3>
+
+        <p>
+            <strong>Instructor:</strong>
+            {{ enrollment.course.instructor.name }}
+        </p>
+
+        <p>
+            <strong>Enrolled On:</strong>
+            {{ enrollment.enrolled_on }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+
+            {% if enrollment.completed %}
+                Completed
+            {% else %}
+                In Progress
+            {% endif %}
+        </p>
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>You are not enrolled in any courses.</p>
+
+{% endif %}
+
+{% endblock %}

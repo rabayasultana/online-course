@@ -1,0 +1,67 @@
+{% extends "courses/base.html" %}
+
+{% block title %}
+Student Registration
+{% endblock %}
+
+{% block content %}
+
+<h1>Student Registration</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {% for field in form %}
+
+        <p>
+
+            <strong>{{ field.label }}</strong>
+
+            {{ field }}
+
+            {% if field.errors %}
+
+                <span style="color:red;">
+                    {{ field.errors|join:", " }}
+                </span>
+
+            {% endif %}
+
+        </p>
+
+    {% endfor %}
+
+    {% if form.non_field_errors %}
+
+        <div class="message error">
+
+            {{ form.non_field_errors }}
+
+        </div>
+
+    {% endif %}
+
+    <button type="submit">
+
+        Register
+
+    </button>
+
+</form>
+
+<br>
+
+<p>
+
+Already have an account?
+
+<a href="{% url 'login' %}">
+
+Login here
+
+</a>
+
+</p>
+
+{% endblock %}

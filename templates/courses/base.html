@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Online Course Platform{% endblock %}</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f4f4f4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- Navigation ---------- */
+
+    nav {
+      background: #343a40;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h2 {
+      color: white;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffc107;
+    }
+
+    /* ---------- Content ---------- */
+
+    .container {
+      width: 85%;
+      margin: 40px auto;
+      flex: 1;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* ---------- Buttons ---------- */
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 10px 5px;
+      text-decoration: none;
+      color: white;
+      background: #007bff;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    .btn-success {
+      background: #28a745;
+    }
+
+    .btn-success:hover {
+      background: #1e7e34;
+    }
+
+    .btn-warning {
+      background: #ffc107;
+      color: black;
+    }
+
+    .btn-warning:hover {
+      background: #e0a800;
+    }
+
+    .btn-danger {
+      background: #dc3545;
+    }
+
+    .btn-danger:hover {
+      background: #b52a37;
+    }
+
+    /* ---------- Product Card ---------- */
+
+    .product {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .price {
+      color: green;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .quantity {
+      color: #007bff;
+      font-weight: bold;
+    }
+
+    /* ---------- Forms ---------- */
+
+    form {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+    }
+
+    form input,
+    form textarea,
+    form select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 18px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    form button {
+      padding: 10px 25px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background: #1e7e34;
+    }
+
+    .message {
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .warning {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+    }
+
+    .info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+
+    /* ---------- Footer ---------- */
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #191b1e;
+      color: white;
+      margin-top: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <h2>🎓 Online Course Platform</h2>
+
+    <ul>
+        <li>
+            <a href="{% url 'home' %}"> Home </a>
+        </li>
+    
+        <li>
+            <a href="{% url 'query_results' %}"> Query Results </a>
+        </li>
+    
+        <!-- <li>
+            <a href="/admin/"> Admin </a>
+        </li> -->
+        <!-- <li>
+            <a href="{% url 'my_enrollments' %}">
+                My Enrollments
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'register' %}">
+                Register
+            </a>
+        </li>
+    
+        <li>
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+        </li> -->
+        {% if user.is_authenticated %}
+
+        <li>
+            <a href="{% url 'my_enrollments' %}">
+                My Enrollments
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'logout' %}">
+                Logout
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'password_change' %}">
+                Change Password
+            </a>
+        </li>
+
+    {% else %}
+
+        <li>
+            <a href="{% url 'register' %}">
+                Register
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+        </li>
+
+    {% endif %}
+    </ul>
+  </nav>
+
+  <div class="container">
+    {% if messages %} {% for message in messages %}
+
+    <div class="message {{ message.tags }}">{{ message }}</div>
+    
+    {% endfor %} {% endif %} {% block content %}
+    
+    <h1>Welcome to the Online Course Platform</h1>
+    
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000" alt="Online Courses" style="
+    width:100%;
+    max-width:700px;
+    height:350px;
+    object-fit:cover;
+    border-radius:10px;
+    display:block;
+    margin:20px auto;
+    box-shadow:0 4px 10px rgba(0,0,0,.2);
+    ">
+    
+    <p>
+        This Django application demonstrates model relationships,
+        authentication, ORM queries, and raw SQL using an Online Course
+        Platform. Use the navigation bar to view query results or manage
+        data from the Django admin panel.
+    </p>
+    
+    <br>
+    
+    <!-- <a class="btn" href="{% url 'query_results' %}">
+        View Query Results
+    </a> -->
+    {% endblock %}
+  </div>
+
+  <footer>
+    <p>© 2026 Online Course Platform</p>
+  </footer>
+</body>
+
+</html>
